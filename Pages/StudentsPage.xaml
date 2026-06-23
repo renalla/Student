@@ -1,0 +1,75 @@
+﻿<Page x:Class="Students.Pages.StudentsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:local="clr-namespace:Students.Pages"
+      mc:Ignorable="d"
+      Title="StudentsPage" Height="450" Width="800">
+
+    <Grid Background="AliceBlue">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="5"/>
+            <!-- Разделитель -->
+            <RowDefinition Height="Auto"/>
+            <!-- Для кнопки "Добавить" -->
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="5*"/>
+            <!-- Разделитель -->
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+
+        <ScrollViewer Grid.Column="0" Grid.Row="0" Grid.ColumnSpan="3" VerticalScrollBarVisibility="Visible" HorizontalScrollBarVisibility="Auto">
+            <StackPanel>
+                <ListView x:Name="LvStud" Width="auto">
+                    <ListView.View>
+                        <GridView>
+                            <GridViewColumn Header="ID" DisplayMemberBinding="{Binding ID_Stud}" Width="auto"/>
+                            <GridViewColumn Width="150" Header="Фотография">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Image Width="90" Height="95">
+                                            <Image.Source>
+                                                <Binding Path="Photo">
+                                                    <Binding.TargetNullValue>
+                                                        <ImageSource>/Image/Vava.png</ImageSource>
+                                                        <!-- Изображение по умолчанию -->
+                                                    </Binding.TargetNullValue>
+                                                </Binding>
+                                            </Image.Source>
+                                        </Image>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn Header="Фамилия" DisplayMemberBinding="{Binding Surname}" Width="auto"/>
+                            <GridViewColumn Header="Имя" DisplayMemberBinding="{Binding Name}" Width="auto"/>
+                            <GridViewColumn Header="Отчество" DisplayMemberBinding="{Binding Patronumic}" Width="auto"/>
+                            <GridViewColumn Header="Дата рождения" DisplayMemberBinding="{Binding Date_Birthday, StringFormat='{}{0:dd.MM.yyyy}'}" Width="auto"/>
+                            <GridViewColumn Header="Группа" DisplayMemberBinding="{Binding Group.Number}" Width="auto"/>
+                            <GridViewColumn Header="Специальность" DisplayMemberBinding="{Binding Group.Speciality.Name_Speciality}" Width="auto"/>
+                            <GridViewColumn Header="Действие" Width="250" >
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                            <Button x:Name="BtnDelete" Click="BtnDelete_Click" Content="Удалить" Background="Red" Margin="0 0 5 0"/>
+                                            <Button x:Name="BtnEdit" Click="BtnEdit_Click" Content="Редактировать" Background="Green"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                        </GridView>
+                    </ListView.View>
+                </ListView>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Кнопка "Добавить" -->
+        <Button Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3"
+                x:Name="BtnAdd" Content="Добавить студента" Click="BtnAdd_Click"
+                HorizontalAlignment="Center" VerticalAlignment="Center"
+                Margin="10" Padding="10 5" Background="LightBlue"/>
+    </Grid>
+</Page>
